@@ -1,7 +1,7 @@
 const http = require('node:http');
 
 const PUERTO = process.env.PORT || 3000;
-const BASE = process.env.BASE || `http://127.0.0.1:${PUERTO}`;
+const HOST = process.env.HOST || '127.0.0.1';
 
 const secuencia = [
   { tipo: 'seguidor', usuario: 'valen_juega', detalle: '' },
@@ -22,13 +22,12 @@ function esperar(ms) {
 
 function enviar(evento) {
   return new Promise((resolve, reject) => {
-    const url = new URL('/eventos', BASE);
     const cuerpo = JSON.stringify(evento);
     const req = http.request(
       {
-        hostname: url.hostname,
-        port: url.port,
-        path: url.pathname,
+        hostname: HOST,
+        port: PUERTO,
+        path: '/eventos',
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'Content-Length': Buffer.byteLength(cuerpo) }
       },
@@ -50,7 +49,7 @@ function enviar(evento) {
 }
 
 async function main() {
-  console.log(`Enviando ${secuencia.length} eventos a ${BASE}`);
+  console.log(`Enviando ${secuencia.length} eventos a ${HOST}:${PUERTO}`);
   for (const evento of secuencia) {
     await enviar(evento);
     console.log(`OK ${evento.tipo} de ${evento.usuario}`);
