@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alertas - Panel</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body class="panel">
+<main class="contenedor">
+<h1>Panel de alertas</h1>
+<p>Dispara eventos de prueba y ajusta cuanto tiempo se muestra cada alerta.</p>
+<form id="form-evento" class="tarjeta">
+<label>Tipo
+<select id="campo-tipo">
+<option value="seguidor">Seguidor</option>
+<option value="regalo">Regalo</option>
+<option value="like">Like</option>
+<option value="comentario">Comentario</option>
+</select>
+</label>
+<label>Usuario
+<input id="campo-usuario" type="text" value="valen_juega" required>
+</label>
+<label>Detalle
+<input id="campo-detalle" type="text" value="Rosa">
+</label>
+<button type="submit">Enviar evento</button>
+<p id="resultado-evento" class="resultado"></p>
+</form>
+<form id="form-config" class="tarjeta">
+<label>Duracion por alerta (ms)
+<input id="campo-duracion" type="number" min="1000" max="60000" step="500" value="5000">
+</label>
+<button type="submit">Guardar duracion</button>
+<p id="resultado-config" class="resultado"></p>
+</form>
+<section class="tarjeta">
+<h2>Estado de la cola</h2>
+<pre id="estado">Sin datos</pre>
+<button id="boton-estado" type="button">Actualizar estado</button>
+</section>
+<p><a href="/">Abrir el overlay para OBS</a></p>
+</main>
+<script src="/panel.js"></script>
+</body>
+</html>
